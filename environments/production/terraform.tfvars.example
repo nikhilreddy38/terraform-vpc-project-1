@@ -1,0 +1,31 @@
+aws_region = "ap-south-1"
+
+vpc_name = "production-vpc"
+
+vpc_cidr = "10.0.0.0/16"
+
+public_subnet_cidr = "10.0.1.0/24"
+
+private_subnet_cidr = "10.0.2.0/24"
+
+availability_zone = "ap-south-1a"
+
+ingress_rules = [
+  {
+    description = "SSH access from approved IP"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["REPLACE_WITH_YOUR_PUBLIC_IP/32"]
+  }
+]
+
+egress_rules = [
+  {
+    description = "HTTPS outbound"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+]
